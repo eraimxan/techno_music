@@ -160,14 +160,14 @@ class DataLoader:
             # Загрузка в БД с обработкой ошибок
             try:
                 df.to_sql(table_name, self.engine, if_exists='append', index=False, method='multi')
-                print(f"✅ Successfully loaded {len(df)} rows into {table_name}")
+                print(f" Successfully loaded {len(df)} rows into {table_name}")
             except Exception as e:
-                print(f"❌ Error during bulk insert: {e}")
+                print(f" Error during bulk insert: {e}")
                 # Пробуем вставлять по одной строке
                 self.insert_row_by_row(df, table_name)
             
         except Exception as e:
-            print(f"❌ Error loading {csv_file}: {str(e)}")
+            print(f" Error loading {csv_file}: {str(e)}")
     
     def insert_row_by_row(self, df, table_name):
         """Вставка данных построчно для обработки ошибок"""
@@ -197,11 +197,11 @@ class DataLoader:
                 
                 # Фиксируем успешные изменения
                 trans.commit()
-                print(f"✅ Successfully inserted {success_count} out of {len(df)} rows into {table_name}")
+                print(f" Successfully inserted {success_count} out of {len(df)} rows into {table_name}")
                 
             except Exception as e:
                 trans.rollback()
-                print(f"❌ Transaction failed: {e}")
+                print(f" Transaction failed: {e}")
     
     def check_table_exists(self, table_name):
         """Проверка существования таблицы - ИСПРАВЛЕННАЯ ВЕРСИЯ"""
@@ -220,9 +220,9 @@ class DataLoader:
             with self.engine.connect() as conn:
                 conn.execute(text(f"TRUNCATE TABLE {table_name} CASCADE"))
                 conn.commit()
-                print(f"✅ Table {table_name} truncated")
+                print(f" Table {table_name} truncated")
         except Exception as e:
-            print(f"❌ Error truncating {table_name}: {e}")
+            print(f" Error truncating {table_name}: {e}")
     
     def load_all_data(self):
         """Загрузка всех данных в правильном порядке с учетом внешних ключей"""
@@ -261,8 +261,9 @@ if __name__ == "__main__":
     # Проверяем подключение к БД
     try:
         loader = DataLoader()
-        print("✅ Database connection successful")
+        print(" Database connection successful")
         loader.load_all_data()
-        print("\n🎉 Data loading completed!")
+        print("\n Data loading completed!")
     except Exception as e:
-        print(f"❌ Critical error: {e}")
+
+        print(f" Critical error: {e}")

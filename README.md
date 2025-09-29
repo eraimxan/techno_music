@@ -27,3 +27,6 @@
 ```bash
 git clone <https://github.com/eraimxan/techno_music>
 cd TechnoEventsAnalytics
+
+![Preview](https://github.com/eraimxan/techno_music/blob/main/diagram.png)
+

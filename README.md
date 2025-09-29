@@ -18,7 +18,8 @@
 
 ### Предварительные требования
 - PostgreSQL 14+
-- Python 3.8+
+- Python 3.8+<img width="1536" height="1024" alt="diagram" src="https://github.com/user-attachments/assets/9c097a8f-2e78-435d-ba8d-6c6de2a0caa8" />
+
 - Установленные зависимости из requirements.txt
 
 ### Установка и настройка
@@ -28,5 +29,5 @@
 git clone <https://github.com/eraimxan/techno_music>
 cd TechnoEventsAnalytics
 
-![Preview](https://github.com/eraimxan/techno_music/blob/main/diagram.png)
+
 
